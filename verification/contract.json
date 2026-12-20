@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K FLAC 无损音频 STREAMINFO 块校验器，验证 fLaC 魔数、块大小区间(16..65535)、声道(1..8)与采样位深(4..32)。",
+  "domain": "魔数、块大小边界、声道与采样位深共 24 组 FLAC 验证。",
+  "mutant": [
+    "    if req.min_block < 16 || req.max_block < req.min_block || req.max_block > 65535 {",
+    "    if req.min_block < 1 || req.max_block < req.min_block || req.max_block > 65535 {"
+  ]
+}
