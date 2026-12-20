@@ -1,7 +1,7 @@
 namespace audio_flac;
 
 import std;
-import .internal.core;
+import .internal.audio_flac_core;
 
 struct FlacStreamInfo {
     magic_ok:        bool = true,
@@ -42,7 +42,7 @@ fn decode_lossless(req: FlacStreamInfo&) -> FlacResult {
     return FlacResult {
         ok:          true,
         rc:          0,
-        duration_ms: core::duration_ms(req.total_samples, req.sample_rate),
+        duration_ms: audio_flac_core::duration_ms(req.total_samples, req.sample_rate),
         pcm_bytes:   req.total_samples * req.channels * bps,
     };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace audio_flac_core;
 
 import std;
 
