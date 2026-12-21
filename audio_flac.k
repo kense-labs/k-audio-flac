@@ -20,7 +20,7 @@ struct FlacResult {
     pcm_bytes:   i64  = 0,
 }
 
-fn flac_diagnostic(rc: i64) -> const u8[:] {
+inline fn flac_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_flac_signature"; }
     if rc == 2 { return "invalid_flac_block_size"; }
@@ -28,7 +28,7 @@ fn flac_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn decode_lossless(req: FlacStreamInfo&) -> FlacResult {
+inline fn decode_lossless(req: FlacStreamInfo&) -> FlacResult {
     if !req.magic_ok {
         return FlacResult { ok: false, rc: 1, .. };
     }
